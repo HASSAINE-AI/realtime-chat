@@ -7,6 +7,7 @@ import {
 import { BbsConfiguration } from "./BbsConfiguration";
 import { BbsModule } from "./BbsModule";
 
+
 export class BbsBackend {
   private application_?: NestFastifyApplication;
 
@@ -21,6 +22,7 @@ export class BbsBackend {
     // DO OPEN
     this.application_.enableCors();
     await this.application_.listen(BbsConfiguration.API_PORT(), "0.0.0.0");
+  
   }
 
   public async close(): Promise<void> {

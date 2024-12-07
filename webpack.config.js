@@ -26,6 +26,10 @@ module.exports = {
   optimization: {
     minimize: true,
   },
+  externals: {
+    bufferutil: "bufferutil",
+    "utf-8-validate": "utf-8-validate",
+  },
 
   // JUST KEEP THEM
   mode: "production",

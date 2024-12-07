@@ -10,4 +10,3 @@ npm run build
 npm run test
 ```
 
-Learn more about the [CONTRIBUTING](CONTRIBUTING.md)

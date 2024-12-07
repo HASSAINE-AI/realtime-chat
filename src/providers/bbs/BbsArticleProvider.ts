@@ -132,17 +132,16 @@ export namespace BbsArticleProvider {
         : [{ created_at: "desc" }],
     })(input);
 
-  export const at = async (id: string): Promise<IBbsArticle> => {
-    const record = await BbsGlobal.prisma.bbs_articles.findFirstOrThrow({
-      where: {
-        id,
-        deleted_at: null,
-      },
-      ...json.select(),
-    });
-    return json.transform(record);
-  };
-
+    export const at = async (id: string): Promise<IBbsArticle> => {
+      const record = await BbsGlobal.prisma.bbs_articles.findFirstOrThrow({
+        where: {
+          id,
+          deleted_at: null,
+        },
+        ...json.select(),
+      });
+      return json.transform(record);
+    };
   const search = (input: IBbsArticle.IRequest.ISearch | undefined) =>
     [
       ...(input?.writer?.length
@@ -240,7 +239,10 @@ export namespace BbsArticleProvider {
     input: IBbsArticle.ICreate,
     ip: string,
   ): Promise<IBbsArticle> => {
+    
+
     const snapshot = BbsArticleSnapshotProvider.collect(input, ip);
+    
     const record = await BbsGlobal.prisma.bbs_articles.create({
       data: {
         id: v4(),

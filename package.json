@@ -1,7 +1,7 @@
 {
-  "name": "@samchon/bbs-backend",
+  "name": "@Hassaine/chatapp-backend",
   "version": "3.0.2",
-  "description": "Backend for bbs",
+  "description": "Backend for Chat App",
   "scripts": {
     "benchmark": "rimraf prisma/migrations && node bin/test/benchmark",
     "test": "rimraf prisma/migrations && node bin/test",
@@ -18,6 +18,8 @@
     "eslint:fix": "eslint src --fix && eslint test --fix",
     "prepare": "ts-patch install && typia patch && npm run build:prisma",
     "prettier": "prettier src --write && prettier test --write",
+    "------------------------DEV------------------------": "",
+    "start:dev": "tsc-watch --onSuccess \"node lib/executable/server\" --onFailure \"echo 'Failed to compile'\"",
     "------------------------WEBPACK------------------------": "",
     "webpack": "rimraf dist && npm run build:prisma && webpack",
     "webpack:start": "node dist/server",
@@ -30,14 +32,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/samchon/bbs-backend"
+    "url": "https://github.com/Hassaine/chatapp-backend"
   },
-  "author": "Samchon",
+  "author": "HASSAINE & BOUCHIOUANE",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/samchon/bbs-backend/issues"
+    "url": "https://github.com/Hassaine/chatapp-backend/issues"
   },
-  "homepage": "https://github.com/samchon/bbs-backend",
+  "homepage": "https://github.com/Hassaine/chatapp-backend",
   "devDependencies": {
     "@nestia/benchmark": "^0.3.0",
     "@nestia/e2e": "^0.7.0",
@@ -74,6 +76,7 @@
     "ts-loader": "^9.5.1",
     "ts-node": "^10.9.1",
     "ts-patch": "^3.2.1",
+    "tsc-watch": "^6.2.1",
     "typescript": "~5.6.3",
     "typescript-transform-paths": "^3.5.2",
     "webpack": "^5.90.3",
