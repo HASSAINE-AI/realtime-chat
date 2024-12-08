@@ -10,4 +10,7 @@
   "[prisma]": {
     "editor.defaultFormatter": "Prisma.prisma",
   },
+  "[typescript]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint"
+  },
 }

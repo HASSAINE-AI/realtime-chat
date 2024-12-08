@@ -247,9 +247,7 @@ export namespace BbsArticleProvider {
     ip: string,
   ): Promise<IBbsArticle> => {
     
-
     const snapshot = BbsArticleSnapshotProvider.collect(input, ip);
-    
     const record = await BbsGlobal.prisma.bbs_articles.create({
       data: {
         id: v4(),

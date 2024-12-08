@@ -65,22 +65,22 @@ export class BbsArticlesController {
   }
 
 
-   /**
-   * Read all articles.
-   *
-   * Reads all articles
-   *
-   * 
-   * @returns Articles list 
-   * @tag BBS
-   *
-   * @author Samchon
-   */
-   @core.TypedRoute.Get()
-   public getAll(  ): Promise<IBbsArticle[]> {
-     return BbsArticleProvider.getAll();
-   }
- 
+  /**
+  * Read all articles.
+  *
+  * Reads all articles
+  *
+  * 
+  * @returns Articles list 
+  * @tag BBS
+  *
+  * @author Samchon
+  */
+  @core.TypedRoute.Get()
+  public getAll(): Promise<IBbsArticle[]> {
+    return BbsArticleProvider.getAll();
+  }
+
   /**
    * Create a new article.
    *
@@ -118,6 +118,7 @@ export class BbsArticlesController {
     @core.TypedParam("id") id: string & tags.Format<"uuid">,
     @core.TypedBody() input: IBbsArticle.IUpdate,
   ): Promise<IBbsArticle.ISnapshot> {
+    console.log("update");
     return BbsArticleProvider.update(id)(input, request.ip);
   }
 
