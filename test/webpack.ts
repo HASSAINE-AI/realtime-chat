@@ -4,7 +4,7 @@ import cp from "child_process";
 import fs from "fs";
 import { sleep_for } from "tstl";
 
-import { BbsConfiguration } from "../src/BbsConfiguration";
+import { BbsConfiguration } from "../src/Configuration";
 import BbsApi from "../src/api";
 
 const webpackTest = async (): Promise<void> => {

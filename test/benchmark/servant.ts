@@ -1,6 +1,6 @@
 import { DynamicBenchmarker } from "@nestia/benchmark";
 
-import { BbsConfiguration } from "../../src/BbsConfiguration";
+import { BbsConfiguration } from "../../src/Configuration";
 
 DynamicBenchmarker.servant({
   connection: {
