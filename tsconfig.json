@@ -41,10 +41,18 @@
     // "moduleResolution": "node",            /* Specify module resolution strategy: 'node' (Node.js) or 'classic' (TypeScript pre-1.6). */
     // "baseUrl": "./",                       /* Base directory to resolve non-absolute module names. */
     "paths": {
-      "@samchon/bbs-models/lib/*": ["./src/models/*"],
-      "@samchon/bbs-api/lib/*": ["./src/api/*"],
-      "@samchon/bbs-api/lib/": ["./src/api"],
-      "@samchon/bbs-api": ["./src/api"],
+      "@samchon/bbs-models/lib/*": [
+        "./src/models/*"
+      ],
+      "@Hassaine/chatapp-backend/lib/*": [
+        "./src/api/*"
+      ],
+      "@Hassaine/chatapp-backend/lib/": [
+        "./src/api"
+      ],
+      "@Hassaine/chatapp-backend": [
+        "./src/api"
+      ],
     }, /* A series of entries which re-map imports to lookup locations relative to the 'baseUrl'. */
     // "rootDirs": [],                        /* List of root folders whose combined content represents the structure of the project at runtime. */
     // "typeRoots": [],                       /* List of folders to include type definitions from. */
@@ -65,7 +73,7 @@
     "skipLibCheck": true, /* Skip type checking of declaration files. */
     "forceConsistentCasingInFileNames": true, /* Disallow inconsistently-cased references to the same file. */
     "plugins": [
-      { 
+      {
         "transform": "@nestia/core/lib/transform",
         /**
          * Validate request body.
@@ -84,10 +92,14 @@
          *   - "is": Use typia.isStringify() function
          *   - "validate": Use typia.validateStringify() function
          */
-        "stringify": "assert" 
+        "stringify": "assert"
       },
-      { "transform": "typia/lib/transform" },
-      { "transform": "typescript-transform-paths" }
+      {
+        "transform": "typia/lib/transform"
+      },
+      {
+        "transform": "typescript-transform-paths"
+      }
     ]
   },
   "include": [

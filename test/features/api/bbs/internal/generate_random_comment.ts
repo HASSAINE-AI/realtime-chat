@@ -1,9 +1,9 @@
 import { RandomGenerator } from "@nestia/e2e";
 import typia from "typia";
 
-import BbsApi from "@samchon/bbs-api/lib/index";
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
-import { IBbsArticleComment } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticleComment";
+import BbsApi from "@Hassaine/chatapp-backend/lib/index";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
+import { IBbsArticleComment } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticleComment";
 
 import { prepare_random_comment } from "./prepare_random_comment";
 

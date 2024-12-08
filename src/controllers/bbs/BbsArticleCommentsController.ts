@@ -3,8 +3,8 @@ import { Controller, Request } from "@nestjs/common";
 import { FastifyRequest } from "fastify";
 import { tags } from "typia";
 
-import { IBbsArticleComment } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticleComment";
-import { IPage } from "@samchon/bbs-api/lib/structures/common/IPage";
+import { IBbsArticleComment } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticleComment";
+import { IPage } from "@Hassaine/chatapp-backend/lib/structures/common/IPage";
 
 import { BbsArticleCommentProvider } from "../../providers/bbs/BbsArticleCommentProvider";
 

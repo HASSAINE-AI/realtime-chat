@@ -28,68 +28,56 @@ import { IPage } from "../common/IPage";
  * @author Samchon
  */
 export interface IBbsArticle {
-  /**
-   * Primary Key.
-   */
+ 
   id: string & tags.Format<"uuid">;
 
-  /**
-   * Writer of article.
-   */
+  
   writer: string;
 
-  /**
-   * List of snapshot contents.
-   *
-   * It is created for the first time when an article is created, and is
-   * accumulated every time the article is modified.
-   */
+
   snapshots: IBbsArticle.ISnapshot[] & tags.MinItems<1>;
 
-  /**
-   * Creation time of article.
-   */
+
   created_at: string & tags.Format<"date-time">;
 }
+
 export namespace IBbsArticle {
   export type Format = "txt" | "md" | "html";
 
-  /**
-   * Snapshot of article.
-   *
-   * `IBbsArticle.ISnapshot` is a snapshot entity that contains the contents of
-   * the article, as mentioned in {@link IBbsArticle}, the contents of the article
-   * are separated from the article record to keep evidence and prevent fraud.
-   */
   export interface ISnapshot extends Omit<IUpdate, "password"> {
-    /**
-     * Primary Key.
-     */
+
     id: string & tags.Format<"uuid">;
 
-    /**
-     * Creation time of snapshot record.
-     *
-     * In other words, creation time or update time or article.
-     */
+   
     created_at: string & tags.Format<"date-time">;
   }
 
+  export interface IUpdate {
+ 
+    format: Format;
+
+
+    title: string;
+
+
+    body: string;
+
+  
+    files: IAttachmentFile.ICreate[];
+
+ 
+    password: string;
+  }
+
   export interface IRequest extends IPage.IRequest {
-    /**
-     * Search condition.
-     */
+  
     search?: IRequest.ISearch;
 
-    /**
-     * Sort condition.
-     */
+  
     sort?: IPage.Sort<IRequest.SortableColumns>;
   }
   export namespace IRequest {
-    /**
-     * 검색 정보.
-     */
+  
     export interface ISearch {
       writer?: string;
       title?: string;
@@ -161,34 +149,7 @@ export namespace IBbsArticle {
     writer: string;
   }
 
-  export interface IUpdate {
-    /**
-     * Format of body.
-     *
-     * Same meaning with extension like `html`, `md`, `txt`.
-     */
-    format: Format;
 
-    /**
-     * Title of article.
-     */
-    title: string;
-
-    /**
-     * Content body of article.
-     */
-    body: string;
-
-    /**
-     * List of attachment files.
-     */
-    files: IAttachmentFile.ICreate[];
-
-    /**
-     * Password for modification.
-     */
-    password: string;
-  }
 
   export interface IErase {
     password: string;

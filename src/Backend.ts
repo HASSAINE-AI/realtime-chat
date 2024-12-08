@@ -4,8 +4,8 @@ import {
   NestFastifyApplication,
 } from "@nestjs/platform-fastify";
 
-import { BbsConfiguration } from "./BbsConfiguration";
-import { BbsModule } from "./BbsModule";
+import { BbsConfiguration } from "./Configuration";
+import { BbsModule } from "./Module";
 
 
 export class BbsBackend {

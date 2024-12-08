@@ -1,8 +1,8 @@
 import { Prisma } from "@prisma/client";
 
-import { IRecordMerge } from "@samchon/bbs-api/lib/structures/common/IRecordMerge";
+import { IRecordMerge } from "@Hassaine/chatapp-backend/lib/structures/common/IRecordMerge";
 
-import { BbsGlobal } from "../../BbsGlobal";
+import { BbsGlobal } from "../../Global";
 import { EntityUtil } from "../../utils/EntityUtil";
 import { ErrorProvider } from "./ErrorProvider";
 

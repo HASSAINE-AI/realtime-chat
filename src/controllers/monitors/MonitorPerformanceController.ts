@@ -1,7 +1,7 @@
 import core from "@nestia/core";
 import { Controller } from "@nestjs/common";
 
-import { IPerformance } from "@samchon/bbs-api/lib/structures/monitors/IPerformance";
+import { IPerformance } from "@Hassaine/chatapp-backend/lib/structures/monitors/IPerformance";
 
 @Controller("monitors/performance")
 export class MonitorPerformanceController {

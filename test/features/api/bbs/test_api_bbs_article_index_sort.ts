@@ -1,8 +1,8 @@
 import { ArrayUtil, GaffComparator, TestValidator } from "@nestia/e2e";
 
-import BbsApi from "@samchon/bbs-api/lib/index";
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
-import { IPage } from "@samchon/bbs-api/lib/structures/common/IPage";
+import BbsApi from "@Hassaine/chatapp-backend/lib/index";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
+import { IPage } from "@Hassaine/chatapp-backend/lib/structures/common/IPage";
 
 import { generate_random_article } from "./internal/generate_random_article";
 

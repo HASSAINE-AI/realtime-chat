@@ -1,4 +1,4 @@
-import BbsApi from "@samchon/bbs-api";
+import BbsApi from "@Hassaine/chatapp-backend";
 
 export async function test_api_monitor_health_check(
   connection: BbsApi.IConnection,

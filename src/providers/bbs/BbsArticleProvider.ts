@@ -1,10 +1,10 @@
 import { Prisma } from "@prisma/client";
 import { v4 } from "uuid";
 
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
-import { IPage } from "@samchon/bbs-api/lib/structures/common/IPage";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
+import { IPage } from "@Hassaine/chatapp-backend/lib/structures/common/IPage";
 
-import { BbsGlobal } from "../../BbsGlobal";
+import { BbsGlobal } from "../../Global";
 import { BcryptUtil } from "../../utils/BcryptUtil";
 import { PaginationUtil } from "../../utils/PaginationUtil";
 import { AttachmentFileProvider } from "../common/AttachmentFileProvider";
