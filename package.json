@@ -19,7 +19,7 @@
     "prepare": "ts-patch install && typia patch && npm run build:prisma",
     "prettier": "prettier src --write && prettier test --write",
     "------------------------DEV------------------------": "",
-    "start:dev": "tsc-watch --onSuccess \"node lib/executable/server\" --onFailure \"echo 'Failed to compile'\"",
+    "start:dev": "tsc-watch --onSuccess \"node lib/src/executable/server\" --onFailure \"echo 'Failed to compile'\"",
     "------------------------WEBPACK------------------------": "",
     "webpack": "rimraf dist && npm run build:prisma && webpack",
     "webpack:start": "node dist/server",
