@@ -64,6 +64,23 @@ export class BbsArticlesController {
     return BbsArticleProvider.at(id);
   }
 
+
+   /**
+   * Read all articles.
+   *
+   * Reads all articles
+   *
+   * 
+   * @returns Articles list 
+   * @tag BBS
+   *
+   * @author Samchon
+   */
+   @core.TypedRoute.Get()
+   public getAll(  ): Promise<IBbsArticle[]> {
+     return BbsArticleProvider.getAll();
+   }
+ 
   /**
    * Create a new article.
    *

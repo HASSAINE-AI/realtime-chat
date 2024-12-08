@@ -142,6 +142,13 @@ export namespace BbsArticleProvider {
       });
       return json.transform(record);
     };
+
+    export const getAll = async (): Promise<IBbsArticle[]> => {
+      const records = await BbsGlobal.prisma.bbs_articles.findMany({...json.select()});
+      return  records.map(json.transform)
+    }; 
+
+
   const search = (input: IBbsArticle.IRequest.ISearch | undefined) =>
     [
       ...(input?.writer?.length
