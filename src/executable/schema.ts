@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 
 import { BbsGlobal } from "../Global";
 import { BbsSetupWizard } from "../setup/BbsSetupWizard";
+// import { ChatDbschemaSetupWizard } from "../setup/ChatDbschemaSetupWizard";
 
 async function execute(
   database: string,
@@ -81,6 +82,7 @@ async function main(): Promise<void> {
 
   BbsGlobal.testing = true;
   await BbsSetupWizard.schema();
+  // await ChatDbschemaSetupWizard.schema();
 }
 main().catch((exp) => {
   console.log(exp);

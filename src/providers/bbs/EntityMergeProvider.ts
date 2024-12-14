@@ -1,4 +1,4 @@
-import { Prisma } from "@prisma/client";
+import { Prisma, PrismaClient } from "@prisma/client";
 
 import { IRecordMerge } from "@Hassaine/chatapp-backend/lib/structures/common/IRecordMerge";
 
@@ -23,7 +23,7 @@ export namespace EntityMergeProvider {
       // FIND MATCHED RECORDS
       const count: number = finder
         ? await finder(input)
-        : await (BbsGlobal.prisma[table] as any).count({
+        : await (BbsGlobal.prisma[table as keyof PrismaClient] as any).count({
             where: {
               [primary.name]: {
                 in: [input.keep, ...input.absorbed],
