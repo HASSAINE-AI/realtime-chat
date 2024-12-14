@@ -118,7 +118,6 @@ export class BbsArticlesController {
     @core.TypedParam("id") id: string & tags.Format<"uuid">,
     @core.TypedBody() input: IBbsArticle.IUpdate,
   ): Promise<IBbsArticle.ISnapshot> {
-    console.log("update");
     return BbsArticleProvider.update(id)(input, request.ip);
   }
 
