@@ -1,8 +1,8 @@
 import { RandomGenerator } from "@nestia/e2e";
 import typia from "typia";
 
-import BbsApi from "@samchon/bbs-api/lib/index";
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
+import BbsApi from "@Hassaine/chatapp-backend/lib/index";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
 
 import { prepare_random_article } from "./prepare_random_article";
 

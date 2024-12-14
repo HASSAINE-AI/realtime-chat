@@ -1,6 +1,6 @@
 import cp from "child_process";
 
-import { BbsGlobal } from "../BbsGlobal";
+import { BbsGlobal } from "../Global";
 
 export namespace BbsSetupWizard {
   export async function schema(): Promise<void> {

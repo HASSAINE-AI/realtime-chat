@@ -1,4 +1,4 @@
-import { BbsBackend } from "../BbsBackend";
+import { BbsBackend } from "../Backend";
 
 const EXTENSION = __filename.substr(-2);
 if (EXTENSION === "js") require("source-map-support/register");

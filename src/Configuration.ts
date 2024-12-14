@@ -5,7 +5,7 @@ import path from "path";
 
 import { ErrorProvider } from "./providers/bbs/ErrorProvider";
 
-import { BbsGlobal } from "./BbsGlobal";
+import { BbsGlobal } from "./Global";
 
 const EXTENSION = __filename.substr(-2);
 if (EXTENSION === "js") require("source-map-support").install();

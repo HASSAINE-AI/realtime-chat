@@ -10,7 +10,7 @@ module.exports = {
   plugins: ["@trivago/prettier-plugin-sort-imports"],
   importOrder: [
     "<THIRD_PARTY_MODULES>",
-    "^@samchon/bbs-api(.*)$",
+    "^@Hassaine/chatapp-backend(.*)$",
     "(.*)providers/(.*)$",
     "^[./]",
   ],

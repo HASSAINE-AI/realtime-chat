@@ -1,9 +1,9 @@
 import { ArrayUtil } from "@nestia/e2e";
 import { sleep_for } from "tstl";
 
-import api from "@samchon/bbs-api";
+import api from "@Hassaine/chatapp-backend";
 
-import { BbsConfiguration } from "../../src/BbsConfiguration";
+import { BbsConfiguration } from "../../src/Configuration";
 import { Terminal } from "../../src/utils/Terminal";
 
 async function main(): Promise<void> {

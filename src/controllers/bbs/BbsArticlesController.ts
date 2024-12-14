@@ -3,8 +3,8 @@ import { Controller, Request } from "@nestjs/common";
 import { FastifyRequest } from "fastify";
 import { tags } from "typia";
 
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
-import { IPage } from "@samchon/bbs-api/lib/structures/common/IPage";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
+import { IPage } from "@Hassaine/chatapp-backend/lib/structures/common/IPage";
 
 import { BbsArticleProvider } from "../../providers/bbs/BbsArticleProvider";
 
@@ -65,22 +65,22 @@ export class BbsArticlesController {
   }
 
 
-   /**
-   * Read all articles.
-   *
-   * Reads all articles
-   *
-   * 
-   * @returns Articles list 
-   * @tag BBS
-   *
-   * @author Samchon
-   */
-   @core.TypedRoute.Get()
-   public getAll(  ): Promise<IBbsArticle[]> {
-     return BbsArticleProvider.getAll();
-   }
- 
+  /**
+  * Read all articles.
+  *
+  * Reads all articles
+  *
+  * 
+  * @returns Articles list 
+  * @tag BBS
+  *
+  * @author Samchon
+  */
+  @core.TypedRoute.Get()
+  public getAll(): Promise<IBbsArticle[]> {
+    return BbsArticleProvider.getAll();
+  }
+
   /**
    * Create a new article.
    *

@@ -1,7 +1,7 @@
 import { ArrayUtil, RandomGenerator } from "@nestia/e2e";
 import { randint } from "tstl";
 
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
 
 import { prepare_random_file } from "./prepare_random_file";
 

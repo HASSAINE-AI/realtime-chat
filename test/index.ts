@@ -2,11 +2,11 @@ import { DynamicExecutor } from "@nestia/e2e";
 import chalk from "chalk";
 import { sleep_for } from "tstl";
 
-import BbsApi from "@samchon/bbs-api";
+import BbsApi from "@Hassaine/chatapp-backend";
 
-import { BbsBackend } from "../src/BbsBackend";
-import { BbsConfiguration } from "../src/BbsConfiguration";
-import { BbsGlobal } from "../src/BbsGlobal";
+import { BbsBackend } from "../src/Backend";
+import { BbsConfiguration } from "../src/Configuration";
+import { BbsGlobal } from "../src/Global";
 import { BbsSetupWizard } from "../src/setup/BbsSetupWizard";
 import { ArgumentParser } from "../src/utils/ArgumentParser";
 import { StopWatch } from "./internal/StopWatch";

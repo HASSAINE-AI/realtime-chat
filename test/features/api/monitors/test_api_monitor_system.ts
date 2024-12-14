@@ -1,7 +1,7 @@
 import { assert } from "typia";
 
-import BbsApi from "@samchon/bbs-api";
-import { ISystem } from "@samchon/bbs-api/lib/structures/monitors/ISystem";
+import BbsApi from "@Hassaine/chatapp-backend";
+import { ISystem } from "@Hassaine/chatapp-backend/lib/structures/monitors/ISystem";
 
 export async function test_api_monitor_system(
   connection: BbsApi.IConnection,

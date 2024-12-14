@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
-import { BbsGlobal } from "../BbsGlobal";
+import { BbsGlobal } from "../Global";
 import { BbsSetupWizard } from "../setup/BbsSetupWizard";
 
 async function execute(

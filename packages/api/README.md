@@ -1,7 +1,7 @@
 # SDK for Client Developers
 ## Outline
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Hassaine/chatapp-backend/tree/master/LICENSE)
-[![npm version](https://img.shields.io/npm/v/@samchon/bbs-api.svg)](https://www.npmjs.com/package/@samchon/bbs-api)
+[![npm version](https://img.shields.io/npm/v/@Hassaine/chatapp-backend.svg)](https://www.npmjs.com/package/@Hassaine/chatapp-backend)
 [![Build Status](https://github.com/Hassaine/chatapp-backend/workflows/build/badge.svg)](https://github.com/Hassaine/chatapp-backend/actions?query=workflow%3Abuild)
 [![Guide Documents](https://img.shields.io/badge/guide-documents-forestgreen)](https://nestia.io/docs/)
 
@@ -12,22 +12,22 @@ For the client developers who are connecting to this backend server, [`@Hassaine
 With the SDK, client developers never need to re-define the duplicated API interfaces. Just utilize the provided interfaces and asynchronous functions defined in the SDK. It would be much convenient than any other Rest API solutions.
 
 ```bash
-npm install --save @samchon/bbs-api
+npm install --save @Hassaine/chatapp-backend
 ```
 
 
 
 
 ## Usage
-Import the `@samchon/bbs-api` and enjoy the auto-completion.
+Import the `@Hassaine/chatapp-backend` and enjoy the auto-completion.
 
 ```typescript
 import { ArrayUtil, RandomGenerator, TestValidator } from "@nestia/e2e";
 import { randint } from "tstl";
 import typia from "typia";
 
-import api from "@samchon/bbs-api/lib/index";
-import { IBbsArticle } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticle";
+import api from "@Hassaine/chatapp-backend/lib/index";
+import { IBbsArticle } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticle";
 
 import { prepare_random_file } from "./internal/prepare_random_file";
 

@@ -2,9 +2,9 @@ import fs from "fs";
 import git from "git-last-commit";
 import { Singleton, randint } from "tstl";
 
-import { ISystem } from "@samchon/bbs-api/lib/structures/monitors/ISystem";
+import { ISystem } from "@Hassaine/chatapp-backend/lib/structures/monitors/ISystem";
 
-import { BbsConfiguration } from "../../BbsConfiguration";
+import { BbsConfiguration } from "../../Configuration";
 import { DateUtil } from "../../utils/DateUtil";
 
 export class SystemProvider {

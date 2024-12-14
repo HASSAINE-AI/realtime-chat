@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { v4 } from "uuid";
 
-import { IAttachmentFile } from "@samchon/bbs-api/lib/structures/common/IAttachmentFile";
+import { IAttachmentFile } from "@Hassaine/chatapp-backend/lib/structures/common/IAttachmentFile";
 
 export namespace AttachmentFileProvider {
   export namespace json {

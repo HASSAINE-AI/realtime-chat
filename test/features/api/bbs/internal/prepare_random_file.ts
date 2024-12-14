@@ -1,7 +1,7 @@
 import { RandomGenerator } from "@nestia/e2e";
 import { randint } from "tstl";
 
-import { IAttachmentFile } from "@samchon/bbs-api/lib/structures/common/IAttachmentFile";
+import { IAttachmentFile } from "@Hassaine/chatapp-backend/lib/structures/common/IAttachmentFile";
 
 export function prepare_random_file(
   extension?: string,

@@ -1,10 +1,10 @@
 import { Prisma } from "@prisma/client";
 import { v4 } from "uuid";
 
-import { IBbsArticleComment } from "@samchon/bbs-api/lib/structures/bbs/IBbsArticleComment";
-import { IEntity } from "@samchon/bbs-api/lib/structures/common/IEntity";
+import { IBbsArticleComment } from "@Hassaine/chatapp-backend/lib/structures/bbs/IBbsArticleComment";
+import { IEntity } from "@Hassaine/chatapp-backend/lib/structures/common/IEntity";
 
-import { BbsGlobal } from "../../BbsGlobal";
+import { BbsGlobal } from "../../Global";
 import { AttachmentFileProvider } from "../common/AttachmentFileProvider";
 
 export namespace BbsArticleCommentSnapshotProvider {

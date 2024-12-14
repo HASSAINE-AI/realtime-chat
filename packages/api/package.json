@@ -1,5 +1,5 @@
 {
-  "name": "@samchon/bbs-api",
+  "name": "@Hassaine/chatapp-backend",
   "version": "3.0.3",
   "description": "API for bbs",
   "main": "lib/index.js",

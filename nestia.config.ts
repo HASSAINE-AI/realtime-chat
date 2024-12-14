@@ -2,7 +2,7 @@ import { INestiaConfig } from "@nestia/sdk";
 import { NestFactory } from "@nestjs/core";
 import { FastifyAdapter } from "@nestjs/platform-fastify";
 
-import { BbsModule } from "./src/BbsModule";
+import { BbsModule } from "./src/Module";
 
 export const NESTIA_CONFIG: INestiaConfig = {
   input: () => NestFactory.create(BbsModule, new FastifyAdapter()),
