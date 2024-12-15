@@ -20,15 +20,15 @@ export namespace UserProvider {
     export const select = () =>
       ({
         include: {
-          posts : PostProvider.json.select(),
+          posts: PostProvider.json.select(),
         } as const,
       }) satisfies Prisma.UserFindManyArgs;
   }
 
   export const getAll = async (): Promise<IUser[]> => {
-    const records = await BbsGlobal.prisma.user.findMany({...json.select()});
-    return  records.map(json.transform)
-  }; 
+    const records = await BbsGlobal.prisma.user.findMany({ ...json.select() });
+    return records.map(json.transform)
+  };
 
 
 
@@ -43,4 +43,36 @@ export namespace UserProvider {
       ...json.select(),
     }).then(json.transform);
   }
+
+  export const at = async (id: string): Promise<IUser> => {
+    const record = await BbsGlobal.prisma.user.findFirstOrThrow({
+      where: {
+        id,
+      },
+      ...json.select(),
+    });
+    return json.transform(record);
+  };
+
+  export const update =
+      (id: string) =>
+      async (
+        input: IUser.IUpdate,
+      ): Promise<IUser> => {
+    const record = await BbsGlobal.prisma.user.update({
+      where: {
+        id,
+      },
+      data: {
+        email: input.email,
+        name: input.name,
+        suspended: input.suspended ?? false,
+      },
+      ...json.select(),
+    });
+    return json.transform(record);
+  };
+
+
+
 }
