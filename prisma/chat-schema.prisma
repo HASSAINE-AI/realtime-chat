@@ -1,0 +1,16 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("CHAT_POSTGRES_URL")
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["views"]
+  binaryTargets   = ["native"]
+}
+
+generator markdown {
+  provider = "prisma-markdown"
+  title    = "Bullet-in Board System"
+  output   = "../docs/ERD-CHAT.md"
+}

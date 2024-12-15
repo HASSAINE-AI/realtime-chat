@@ -118,7 +118,7 @@ export namespace EntityUtil {
       }
 
       // REMOVE TO BE MERGED RECORD
-      await (client[table] as any).deleteMany({
+      await (client[table as keyof PrismaClient] as any).deleteMany({
         where: {
           [key.name]: { in: props.absorbed },
         },

@@ -411,3 +411,57 @@ model mv_bbs_article_last_snapshots {
 
   @@unique([bbs_article_snapshot_id])
 }
+
+/// The `Post` model represents a blog post or article.
+/// 
+/// Fields:
+/// - `id`: The unique identifier for the post.
+/// - `createdAt`: The date and time when the post was created.
+/// - `updatedAt`: The date and time when the post was last updated.
+/// - `title`: The title of the post, with a maximum length of 255 characters.
+/// - `content`: The content of the post, which is optional.
+/// - `published`: A boolean indicating whether the post is published or not.
+/// - `author`: The user who authored the post, represented by a relation to the `User` model.
+/// - `authorId`: The unique identifier of the author.
+model Post {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  title     String   @db.VarChar(255)
+  content   String?
+  published Boolean  @default(false)
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  String   @db.Uuid
+  archived  Boolean  @default(false)
+}
+
+/// The `Profile` model represents a user's profile.
+/// 
+/// Fields:
+/// - `id`: The unique identifier for the profile.
+/// - `bio`: A short biography or description of the user, which is optional.
+/// - `user`: The user to whom the profile belongs, represented by a relation to the `User` model.
+/// - `userId`: The unique identifier of the user, which must be unique.
+model Profile {
+  id     Int     @id @default(autoincrement())
+  bio    String?
+  user   User    @relation(fields: [userId], references: [id])
+  userId String  @unique @db.Uuid
+}
+
+/// The `User` model represents a user of the application.
+/// 
+/// Fields:
+/// - `id`: The unique identifier for the user.
+/// - `email`: The email address of the user, which must be unique.
+/// - `name`: The name of the user, which is optional.
+/// - `posts`: A list of posts authored by the user, represented by a relation to the `Post` model.
+/// - `profile`: The profile of the user, represented by a relation to the `Profile` model, which is optional.
+model User {
+  id        String   @id @db.Uuid
+  email     String   @unique
+  name      String?
+  posts     Post[]
+  profile   Profile?
+  suspended Boolean  @default(false)
+}

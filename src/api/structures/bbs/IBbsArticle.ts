@@ -11,7 +11,7 @@ import { IPage } from "../common/IPage";
  *
  * And, as you can see, the elements that must inevitably exist in the article,
  * such as the `title` or the `body`, do not exist in the `IBbsArticle`, but exist
- * in the subsidiary entity, {@link IBbsArticle.ISnapshot}, as a 1: N relationship,
+ * in the subsidiary entity, {@link IBbsArticle.ISnapshot ISnapshot}, as a 1: N relationship,
  * which is because a new snapshot record is published every time the article is
  * modified.
  *

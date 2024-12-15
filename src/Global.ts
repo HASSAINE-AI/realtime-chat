@@ -52,6 +52,8 @@ export namespace BbsGlobal {
     BBS_POSTGRES_USERNAME: string;
     BBS_POSTGRES_USERNAME_READONLY: string;
     BBS_POSTGRES_PASSWORD: string;
+    CHAT_POSTGRES_SCHEMA : string;
+    CHAT_POSTGRES_USERNAME_READONLY : string;
   }
 }
 
