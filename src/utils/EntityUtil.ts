@@ -117,12 +117,12 @@ export namespace EntityUtil {
           });
       }
 
-      // REMOVE TO BE MERGED RECORD
-      await (client[table] as any).deleteMany({
-        where: {
-          [key.name]: { in: props.absorbed },
-        },
-      });
+      // // REMOVE TO BE MERGED RECORD
+      // await (client[table] as any).deleteMany({
+      //   where: {
+      //     [key.name]: { in: props.absorbed },
+      //   },
+      // });
     };
 
   const _Merge_unique_children =
