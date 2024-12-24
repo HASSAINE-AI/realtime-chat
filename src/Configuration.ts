@@ -5,7 +5,7 @@ import path from "path";
 
 import { ErrorProvider } from "./providers/bbs/ErrorProvider";
 
-import { BbsGlobal } from "./Global";
+import { Global } from "./Global";
 
 const EXTENSION = __filename.substr(-2);
 if (EXTENSION === "js") require("source-map-support").install();
@@ -20,7 +20,7 @@ export namespace BbsConfiguration {
         : path.resolve(__dirname + "/..");
   })();
 
-  export const API_PORT = () => Number(BbsGlobal.env.BBS_API_PORT);
+  export const API_PORT = () => Number(Global.env.BBS_API_PORT);
 }
 
 ExceptionManager.insert(Prisma.PrismaClientKnownRequestError, (exp) => {

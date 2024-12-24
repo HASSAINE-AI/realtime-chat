@@ -8,14 +8,16 @@ export interface IConversation {
   isGroup: boolean;
   createdAt: string & tags.Format<"date-time">;
   updatedAt: string & tags.Format<"date-time">;
-  members: IConversationMember[];
+  conversationMembers: IConversationMember[];
+  isOpen: boolean;
   messages: IMessage[];
 }
 
 export namespace IConversation {
   export interface ICreate {
     isGroup: boolean;
-    members: IConversationMember.ICreate[];
+    isOpen: boolean;
+
   }
 
   export interface IUpdate {

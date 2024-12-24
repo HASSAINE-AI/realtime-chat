@@ -8,8 +8,8 @@
 erDiagram
 "User" {
   String id PK
-  String username
-  String email
+  String username UK
+  String email UK
   String password
   DateTime createdAt
   UserStatus status
@@ -20,6 +20,7 @@ erDiagram
 "Conversation" {
   String id PK
   DateTime createdAt
+  DateTime updatedAt
   Boolean isGroup
   Boolean isOpen
 }
@@ -76,8 +77,8 @@ erDiagram
 "LikesPost" }o--|| "User" : user
 "LikesComment" }o--|| "User" : user
 "LikesComment" }o--|| "Comment" : comment
-"ConversationMember" }o--|| "User" : user
-"ConversationMember" }o--|| "Conversation" : conversation
+"ConversationMember" }o--|| "User" : User
+"ConversationMember" }o--|| "Conversation" : Conversation
 "Comment" }o--|| "Post" : post
 "Comment" }o--|| "User" : user
 "_ConversationToUser" }o--|| "Conversation" : Conversation
@@ -102,6 +103,7 @@ erDiagram
 **Properties**
   - `id`: 
   - `createdAt`: Creation time of article.
+  - `updatedAt`: 
   - `isGroup`: group or not
   - `isOpen`: 
 

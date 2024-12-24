@@ -3,7 +3,7 @@ import { IPage } from "../common/IPage";
 import { IUser } from "../users/IUser";
 import { IConversation } from "./IConversation";
 
-export namespace IMessage {
+
   /**
    * Message entity.
    * Represents an individual message in a conversation.
@@ -18,6 +18,8 @@ export namespace IMessage {
     conversation: IConversation;
     sender: IUser;
   }
+export namespace IMessage {
+
 
   /**
    * Structure for creating a new message.

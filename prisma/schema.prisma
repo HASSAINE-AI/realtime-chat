@@ -38,13 +38,15 @@ model User {
   suspendedAt DateTime? @db.Timestamptz
   suspended   Boolean
 
-  conversations      Conversation[]
-  conversationMember ConversationMember[]
-  posts              Post[]
-  comments           Comment[]
-  LikesPosts         LikesPost[]
-  likesComments      LikesComment[]
+  conversations       Conversation[]
+  conversationMembers ConversationMember[]
+  posts               Post[]
+  comments            Comment[]
+  LikesPosts          LikesPost[]
+  likesComments       LikesComment[]
 
+  @@unique([username])
+  @@unique([email])
   @@index([email])
   @@index([status])
 }
@@ -55,6 +57,7 @@ model Conversation {
 
   /// Creation time of article.
   createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
 
   ///group or not
   isGroup Boolean @default(false)
@@ -64,8 +67,8 @@ model Conversation {
 
   users User[]
 
-  isOpen             Boolean
-  ConversationMember ConversationMember[]
+  isOpen              Boolean
+  conversationMembers ConversationMember[]
 
   @@index([createdAt])
 }
@@ -116,13 +119,12 @@ model LikesComment {
 }
 
 model ConversationMember {
-  userId         String   @db.Uuid
-  conversationId String   @db.Uuid
-  isAdmin        Boolean  @default(false)
-  joinedAt       DateTime @default(now())
-
-  user         User         @relation(fields: [userId], references: [id])
-  conversation Conversation @relation(fields: [conversationId], references: [id])
+  userId         String       @db.Uuid
+  conversationId String       @db.Uuid
+  isAdmin        Boolean      @default(false)
+  joinedAt       DateTime     @default(now())
+  User           User         @relation(fields: [userId], references: [id])
+  Conversation   Conversation @relation(fields: [conversationId], references: [id])
 
   @@id([userId, conversationId]) // Composite primary key
 }

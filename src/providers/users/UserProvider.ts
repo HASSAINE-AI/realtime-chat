@@ -1,72 +1,98 @@
-import { IUser } from "@Hassaine/chatapp-backend/lib/structures/users/IUser";
-import { BbsGlobal } from "../../Global";
-import { Prisma } from "@prisma/client";
+import { Prisma, UserStatus } from "@prisma/client";
 import { v4 } from "uuid";
-import { isNotNullish } from "../../utils/CodeUtil";
+
+
+
+import { Global } from "../../Global";
+import { IUser } from "@Hassaine/chatapp-backend/lib/structures/users/IUser";
+import { IConversationMember } from "@Hassaine/chatapp-backend/lib/structures/conversations/IConversationMember";
+import { IConversation } from "@Hassaine/chatapp-backend/lib/structures/conversations/IConversation";
 
 export namespace UserProvider {
-
+  /* -----------------------------------------------------------
+    TRANSFORMERS
+  ----------------------------------------------------------- */
   export namespace json {
     export const transform = (
-      input: Prisma.UserGetPayload<Prisma.UserFindManyArgs>,
+      input: Prisma.UserGetPayload<ReturnType<typeof select>>,
     ): IUser => ({
-     ...input,
+      id: input.id,
+      username: input.username,
+      email: input.email,
+      password: input.password,
+      suspended: input.suspended,
       createdAt: input.createdAt.toISOString(),
-      suspendedAt : input.suspendedAt?.toISOString(),
-      conversationMembers: [],
-      conversations:[]
+      status: input.status as IUser.UserStatus,
+      pictureUrl: input.pictureUrl,
+      suspendedAt: input.suspendedAt?.toISOString(),
+      conversationMembers: input.conversationMembers as unknown as IConversationMember[],
+      conversations: input.conversations as unknown as IConversation[],
     });
+
+    export const select = () =>
+      ({
+        include: {
+          conversationMembers: true,
+          conversations: true,
+        },
+      }) satisfies Prisma.UserFindManyArgs;
   }
+
+  /* -----------------------------------------------------------
+    READERS
+  ----------------------------------------------------------- */
+
+
+  export const getById = async (id: string): Promise<IUser> => {
+    const record = await Global.prisma.user.findFirstOrThrow({
+      where: { id },
+      ...json.select(),
+    });
+    return json.transform(record);
+  };
+
 
   export const getAll = async (): Promise<IUser[]> => {
-    const records = await BbsGlobal.prisma.user.findMany();
-    return records.map(json.transform)
+    const record = await Global.prisma.user.findMany({
+      ...json.select(),
+    });
+    return record.map(json.transform);
   };
 
-
-
-
-  export function create(input: IUser.ICreate): Promise<IUser> {
-    return BbsGlobal.prisma.user.create({
+  /* -----------------------------------------------------------
+    WRITERS
+  ----------------------------------------------------------- */
+  export const create = async (input: IUser.ICreate): Promise<IUser> => {
+    const record = await Global.prisma.user.create({
       data: {
-        ...input,
-        suspended:false,
         id: v4(),
-       
-      },
-    }).then(json.transform);
-  }
-
-  export const at = async (id: string): Promise<IUser> => {
-    const record = await BbsGlobal.prisma.user.findFirstOrThrow({
-      where: {
-        id,
-      },
-    });
-    return json.transform(record);
-  };
-
-  export const update =
-      (id: string) =>
-      async (
-        input: IUser.IUpdate,
-      ): Promise<IUser> => {
-    const record = await BbsGlobal.prisma.user.update({
-      where: {
-        id,
-      },
-      data: {
         ...input,
-        ...(isNotNullish(input.password) && {password : input.password}),
-        ...(isNotNullish(input.pictureUrl) && {pictureUrl : input.pictureUrl}),
-        ...(isNotNullish(input.email) && {email : input.email}),
-        ...(isNotNullish(input.username) && {username : input.username}),
-        ...(isNotNullish(input.suspended) && {suspended : input.suspended}),
+        status: UserStatus.DISCONNECTED,
+        suspended: false,
+        createdAt: new Date(),
       },
+      ...json.select(),
     });
     return json.transform(record);
   };
 
+  export const update = async (
+    id: string,
+    input: IUser.IUpdate,
+  ): Promise<IUser> => {
+    const record = await Global.prisma.user.update({
+      where: { id },
+      data: input,
+      ...json.select(),
+    });
+    return json.transform(record);
+  };
 
-
+  export const suspend = async (id: string): Promise<void> => {
+    await Global.prisma.user.update({
+      where: { id },
+      data: { suspended: true, suspendedAt: new Date() },
+    });
+  };
 }
+
