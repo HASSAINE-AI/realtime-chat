@@ -67,10 +67,6 @@ erDiagram
   DateTime createdAt
   DateTime updatedAt
 }
-"_ConversationToUser" {
-  String A FK
-  String B FK
-}
 "Message" }o--|| "Conversation" : Conversation
 "Post" }o--|| "User" : user
 "LikesPost" |o--|| "Post" : post
@@ -81,8 +77,6 @@ erDiagram
 "ConversationMember" }o--|| "Conversation" : Conversation
 "Comment" }o--|| "Post" : post
 "Comment" }o--|| "User" : user
-"_ConversationToUser" }o--|| "Conversation" : Conversation
-"_ConversationToUser" }o--|| "User" : User
 ```
 
 ### `User`
@@ -161,10 +155,3 @@ erDiagram
   - `imageUrl`: 
   - `createdAt`: 
   - `updatedAt`: 
-
-### `_ConversationToUser`
-Pair relationship table between [Conversation](#Conversation) and [User](#User)
-
-**Properties**
-  - `A`: 
-  - `B`: 

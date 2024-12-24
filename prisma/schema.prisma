@@ -38,12 +38,11 @@ model User {
   suspendedAt DateTime? @db.Timestamptz
   suspended   Boolean
 
-  conversations       Conversation[]
-  conversationMembers ConversationMember[]
   posts               Post[]
   comments            Comment[]
   LikesPosts          LikesPost[]
   likesComments       LikesComment[]
+  conversationMembers ConversationMember[]
 
   @@unique([username])
   @@unique([email])
@@ -63,10 +62,7 @@ model Conversation {
   isGroup Boolean @default(false)
 
   //
-  messages Message[]
-
-  users User[]
-
+  messages            Message[]
   isOpen              Boolean
   conversationMembers ConversationMember[]
 

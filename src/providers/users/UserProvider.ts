@@ -6,7 +6,6 @@ import { v4 } from "uuid";
 import { Global } from "../../Global";
 import { IUser } from "@Hassaine/chatapp-backend/lib/structures/users/IUser";
 import { IConversationMember } from "@Hassaine/chatapp-backend/lib/structures/conversations/IConversationMember";
-import { IConversation } from "@Hassaine/chatapp-backend/lib/structures/conversations/IConversation";
 
 export namespace UserProvider {
   /* -----------------------------------------------------------
@@ -26,14 +25,12 @@ export namespace UserProvider {
       pictureUrl: input.pictureUrl,
       suspendedAt: input.suspendedAt?.toISOString(),
       conversationMembers: input.conversationMembers as unknown as IConversationMember[],
-      conversations: input.conversations as unknown as IConversation[],
     });
 
     export const select = () =>
       ({
         include: {
           conversationMembers: true,
-          conversations: true,
         },
       }) satisfies Prisma.UserFindManyArgs;
   }
