@@ -16,8 +16,8 @@
   },
   "homepage": "https://github.com/Hassaine/chatapp-backend#readme",
   "dependencies": {
-    "@nestia/fetcher": "^4.2.0",
-    "typia": "^7.3.0"
+    "@nestia/fetcher": "^4.6.0",
+    "typia": "^7.6.0"
   },
   "include": [
     "lib",
