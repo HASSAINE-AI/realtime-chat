@@ -42,7 +42,7 @@
   "homepage": "https://github.com/Hassaine/chatapp-backend",
   "devDependencies": {
     "@nestia/benchmark": "^0.3.0",
-    "@nestia/e2e": "^0.7.0",
+    "@nestia/e2e": "^0.8.2",
     "@nestia/sdk": "^4.0.0",
     "@rollup/plugin-terser": "^0.4.4",
     "@rollup/plugin-typescript": "^11.1.6",
