@@ -9,12 +9,12 @@ import typia from "typia";
  *
  * @author Samchon
  */
-export class BbsGlobal {
+export class Global {
   public static testing: boolean = false;
 
   public static readonly prisma: PrismaClient = new PrismaClient();
 
-  public static get env(): BbsGlobal.IEnvironments {
+  public static get env(): Global.IEnvironments {
     return environments.get();
   }
 
@@ -34,12 +34,12 @@ export class BbsGlobal {
    *
    * @param mode The new mode
    */
-  public static setMode(mode: typeof BbsGlobal.mode): void {
+  public static setMode(mode: typeof Global.mode): void {
     typia.assert<typeof mode>(mode);
     modeWrapper.value = mode;
   }
 }
-export namespace BbsGlobal {
+export namespace Global {
   export interface IEnvironments {
     BBS_MODE: "local" | "dev" | "real";
     BBS_API_PORT: `${number}`;
@@ -62,5 +62,5 @@ const modeWrapper: IMode = {};
 const environments = new Singleton(() => {
   const env = dotenv.config();
   dotenvExpand.expand(env);
-  return typia.assert<BbsGlobal.IEnvironments>(process.env);
+  return typia.assert<Global.IEnvironments>(process.env);
 });

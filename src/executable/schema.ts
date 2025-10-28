@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
-import { BbsGlobal } from "../Global";
+import { Global } from "../Global";
 import { BbsSetupWizard } from "../setup/BbsSetupWizard";
 
 async function execute(
@@ -13,7 +13,7 @@ async function execute(
     const prisma = new PrismaClient({
       datasources: {
         db: {
-          url: `postgresql://${username}:${password}@${BbsGlobal.env.BBS_POSTGRES_HOST}:${BbsGlobal.env.BBS_POSTGRES_PORT}/${database}`,
+          url: `postgresql://${username}:${password}@${Global.env.BBS_POSTGRES_HOST}:${Global.env.BBS_POSTGRES_PORT}/${database}`,
         },
       },
     });
@@ -35,11 +35,11 @@ async function execute(
 
 async function main(): Promise<void> {
   const config = {
-    database: BbsGlobal.env.BBS_POSTGRES_DATABASE,
-    schema: BbsGlobal.env.BBS_POSTGRES_SCHEMA,
-    username: BbsGlobal.env.BBS_POSTGRES_USERNAME,
-    readonlyUsername: BbsGlobal.env.BBS_POSTGRES_USERNAME_READONLY,
-    password: BbsGlobal.env.BBS_POSTGRES_PASSWORD,
+    database: Global.env.BBS_POSTGRES_DATABASE,
+    schema: Global.env.BBS_POSTGRES_SCHEMA,
+    username: Global.env.BBS_POSTGRES_USERNAME,
+    readonlyUsername: Global.env.BBS_POSTGRES_USERNAME_READONLY,
+    password: Global.env.BBS_POSTGRES_PASSWORD,
   };
   const root = {
     account: process.argv[2] ?? "postgres",
@@ -79,7 +79,7 @@ async function main(): Promise<void> {
     `,
   );
 
-  BbsGlobal.testing = true;
+  Global.testing = true;
   await BbsSetupWizard.schema();
 }
 main().catch((exp) => {

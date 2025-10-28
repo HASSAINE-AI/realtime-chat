@@ -6,7 +6,7 @@ import { IPointer } from "tstl";
 
 import { BbsBackend } from "../../src/Backend";
 import { BbsConfiguration } from "../../src/Configuration";
-import { BbsGlobal } from "../../src/Global";
+import { Global } from "../../src/Global";
 import { BbsSetupWizard } from "../../src/setup/BbsSetupWizard";
 import { ArgumentParser } from "../../src/utils/ArgumentParser";
 import { StopWatch } from "../internal/StopWatch";
@@ -59,7 +59,7 @@ const getOptions = () =>
 const main = async (): Promise<void> => {
   // CONFIGURATIONS
   const options: IOptions = await getOptions();
-  BbsGlobal.testing = true;
+  Global.testing = true;
 
   if (options.reset) {
     await StopWatch.trace("Reset DB")(BbsSetupWizard.schema);

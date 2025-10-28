@@ -1,10 +1,10 @@
 import cp from "child_process";
 
-import { BbsGlobal } from "../Global";
+import { Global } from "../Global";
 
 export namespace BbsSetupWizard {
   export async function schema(): Promise<void> {
-    if (BbsGlobal.testing === false)
+    if (Global.testing === false)
       throw new Error(
         "Erron on SetupWizard.schema(): unable to reset database in non-test mode.",
       );
@@ -16,10 +16,10 @@ export namespace BbsSetupWizard {
     execute("reset")("--force");
     execute("dev")("--name init");
 
-    await BbsGlobal.prisma.$executeRawUnsafe(
-      `GRANT SELECT ON ALL TABLES IN SCHEMA ${BbsGlobal.env.BBS_POSTGRES_SCHEMA} TO ${BbsGlobal.env.BBS_POSTGRES_USERNAME_READONLY}`,
+    await Global.prisma.$executeRawUnsafe(
+      `GRANT SELECT ON ALL TABLES IN SCHEMA ${Global.env.BBS_POSTGRES_SCHEMA} TO ${Global.env.BBS_POSTGRES_USERNAME_READONLY}`,
     );
   }
 
-  export async function seed(): Promise<void> {}
+  export async function seed(): Promise<void> { }
 }

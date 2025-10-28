@@ -1,9 +1,10 @@
 import { Module } from "@nestjs/common";
 
 import { MonitorModule } from "./controllers/monitors/MonitorModule";
-import { BbsArticleModule } from "./controllers/bbs/BbsArticlesModule";
+import { UsersModule } from "./controllers/users/UserModule";
+import { ChatModule } from "./controllers/chats/ChatModule";
 
 @Module({
-  imports: [MonitorModule,BbsArticleModule]
+  imports: [MonitorModule, UsersModule, ChatModule]
 })
-export class BbsModule {}
+export class BbsModule { }
